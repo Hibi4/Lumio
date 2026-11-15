@@ -1,0 +1,527 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #000000;
+    --primary-container: #131b2e;       /* Bleu nuit pour les barres */
+    --background: #f8f9ff;              /* Fond général Stitch */
+    --surface-card: #ffffff;            /* Carte blanche */
+    --secondary: #006c49;              /* Vert énergétique principal */
+    --secondary-container: #6cf8bb;
+    --secondary-light: #e6f9f0;         /* Fond badge vert clair */
+    --tertiary-peak: #ffb95f;          /* Ambre/Orange pour le pic de consommation */
+    --text-primary: #0b1c30;           /* Texte sombre principal */
+    --text-muted: #565e74;             /* Texte atténué */
+    --outline: #e2e8f0;                /* Bordure douce */
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    background-color: var(--background);
+    color: var(--text-primary);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   Conteneur Principal & En-tête de contenu
+   ========================================================================== */
+.dashboard-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 48px 24px 80px 24px;
+}
+
+.dashboard-header {
+    margin-bottom: 28px;
+}
+
+.dashboard-title {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    margin: 0 0 6px 0;
+}
+
+.dashboard-subtitle {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+/* ==========================================================================
+   Bento Grid Layout (12 colonnes sur Desktop)
+   ========================================================================== */
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 24px;
+}
+
+.bento-card {
+    background-color: var(--surface-card);
+    border: 1px solid var(--outline);
+    border-radius: 16px;
+    padding: 24px 28px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+    position: relative;
+    box-sizing: border-box;
+}
+
+.card-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin: 0 0 12px 0;
+    text-transform: capitalize;
+}
+
+.card-label.center {
+    text-align: center;
+}
+
+/* ==========================================================================
+   Carte 1 : Jauge Circulaire Prix du kWh
+   ========================================================================== */
+.card-kwh {
+    grid-column: span 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.gauge-wrapper {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 8px 0;
+}
+
+.gauge-svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.gauge-bg {
+    fill: transparent;
+    stroke: #e5eeff;
+    stroke-width: 11;
+}
+
+.gauge-progress {
+    fill: transparent;
+    stroke: var(--secondary);
+    stroke-width: 11;
+    stroke-linecap: round;
+    stroke-dasharray: 251.2;
+    stroke-dashoffset: 75;
+    transition: stroke-dashoffset 1s ease-in-out;
+}
+
+.gauge-data {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.gauge-value {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--secondary);
+    letter-spacing: -0.02em;
+}
+
+.gauge-status {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--secondary);
+    margin-top: 2px;
+}
+
+.gauge-scale {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0 16px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Carte 2 : Économies du mois
+   ========================================================================== */
+.card-savings {
+    grid-column: span 8;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.savings-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+}
+
+.savings-amount {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    margin-top: 4px;
+}
+
+.savings-badge {
+    background-color: var(--secondary-light);
+    color: var(--secondary);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.savings-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+}
+
+.stat-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+
+.stat-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.progress-track {
+    width: 100%;
+    height: 8px;
+    background-color: #e5eeff;
+    border-radius: 99px;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: var(--secondary);
+    border-radius: 99px;
+    transition: width 0.8s ease-in-out;
+}
+
+.trend-value {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--secondary);
+    margin-top: 4px;
+}
+
+/* ==========================================================================
+   Carte 3 : Consommation Actuelle & Graphique en Pur HTML/CSS
+   ========================================================================== */
+.card-consumption {
+    grid-column: span 12;
+}
+
+.consumption-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.consumption-value {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    margin-top: 4px;
+}
+
+.consumption-unit {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-left: 6px;
+}
+
+.date-filter {
+    padding: 6px 14px;
+    border: 1px solid var(--outline);
+    border-radius: 8px;
+    background-color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.date-filter:hover {
+    background-color: var(--background);
+    border-color: #cbd5e1;
+}
+
+/* Zone du graphique */
+.chart-container {
+    position: relative;
+    height: 260px;
+    margin-top: 24px;
+    padding: 20px 0 28px 44px;
+    box-sizing: border-box;
+}
+
+.y-axis {
+    position: absolute;
+    left: 0;
+    top: 20px;
+    bottom: 28px;
+    width: 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    padding-right: 8px;
+    box-sizing: border-box;
+}
+
+.chart-bars {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 4px;
+    border-left: 1px solid var(--outline);
+    border-bottom: 1px solid var(--outline);
+    box-sizing: border-box;
+}
+
+.grid-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    border-top: 1px dashed rgba(226, 232, 240, 0.8);
+    pointer-events: none;
+}
+
+/* Barres individuelles */
+.bar-col {
+    position: relative;
+    flex: 1;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.bar {
+    width: 100%;
+    max-width: 22px;
+    height: var(--h);
+    background-color: var(--primary-container);
+    border-radius: 4px 4px 0 0;
+    transition: background-color 0.2s, height 0.3s;
+}
+
+.bar-col:hover .bar {
+    background-color: #000000;
+    filter: brightness(1.2);
+}
+
+/* Tooltip interactif au survol d'une barre */
+.bar-col:hover::after {
+    content: attr(data-label);
+    position: absolute;
+    bottom: calc(var(--h) + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #0b1c30;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+    z-index: 20;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    pointer-events: none;
+}
+
+/* Barre de Pic (Amber) */
+.bar-col.bar-peak .bar {
+    background-color: var(--tertiary-peak) !important;
+}
+
+.peak-badge {
+    position: absolute;
+    bottom: calc(var(--h) + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #213145;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 6px;
+    border-radius: 4px;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Barres prédictives (futur) */
+.bar-col.bar-predicted .bar {
+    background-color: var(--primary-container);
+    opacity: 0.45;
+    border-top: 2px dashed #000000;
+}
+
+.x-axis {
+    position: absolute;
+    bottom: 0;
+    left: 44px;
+    right: 0;
+    height: 24px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    padding-top: 6px;
+    box-sizing: border-box;
+}
+
+/* ==========================================================================
+   Navigation Mobile (Bottom Navigation Bar)
+   ========================================================================== */
+.bottom-nav {
+    display: none; /* Masquée sur Desktop */
+}
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+
+/* Écrans intermédiaires / Tablettes */
+@media (max-width: 960px) {
+    .card-kwh {
+        grid-column: span 5;
+    }
+
+    .card-savings {
+        grid-column: span 7;
+    }
+
+    .card-consumption {
+        grid-column: span 12;
+    }
+}
+
+/* Mobiles et petits écrans */
+@media (max-width: 768px) {
+    .dashboard-container {
+        padding: 24px 16px 90px 16px;
+    }
+
+    .bento-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .bento-card {
+        grid-column: span 1 !important;
+        padding: 20px;
+    }
+
+    .dashboard-title {
+        font-size: 26px;
+    }
+
+    .savings-amount {
+        font-size: 30px;
+    }
+
+    .savings-stats {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .chart-container {
+        padding-left: 34px;
+        height: 230px;
+    }
+
+    .y-axis {
+        width: 30px;
+    }
+
+    .x-axis {
+        left: 34px;
+    }
+
+    /* Barre de navigation mobile active en bas */
+    .bottom-nav {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 60px;
+        background-color: #ffffff;
+        border-top: 1px solid var(--outline);
+        justify-content: space-around;
+        align-items: center;
+        z-index: 100;
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.04);
+        padding: 0 12px;
+    }
+
+    .nav-item {
+        text-decoration: none;
+        color: var(--text-muted);
+        font-size: 13px;
+        font-weight: 600;
+        padding: 8px 14px;
+        border-radius: 20px;
+        transition: all 0.2s;
+    }
+
+    .nav-item.active {
+        background-color: var(--secondary-light);
+        color: var(--secondary);
+        font-weight: 700;
+    }
+}
+

@@ -8,7 +8,8 @@
 </head>
 
 <body>
-    <header class="header-simulator">
+    <div th:replace="fragments/header :: header">...</div>
+    <!-- <header class="header-simulator">
         <div class="header-simulator-left"> EcoShift</div>
         <div class="header-simulator-right">
             <a th:href="@{/}" class="header-simulator-right-item">Dashboard</a>
@@ -16,7 +17,7 @@
             <a th:href="@{/impact}" class="header-simulator-right-item">Impact</a>
             <a th:href="@{/}" class="header-simulator-right-item">Profile</a>
         </div>
-    </header>
+    </header> -->
     <section class="section-simulator">
         <div>
             <h1>1. Choisissez votre appareil</h1>

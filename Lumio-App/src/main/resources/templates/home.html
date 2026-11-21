@@ -1,20 +1,24 @@
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EcoShift - Vue d'ensemble</title>
     <link rel="stylesheet" href="../static/style/home.css" th:href="@{/style/home.css}" />
 </head>
+
 <body>
     <!-- Cette page sert à montrer la consommation énergétique de l'utilsateur -->
 
     <main class="dashboard-container">
+        <div th:replace="fragments/header :: header">...</div>
         <!-- Titre et sous-titre de la page -->
-        <header class="dashboard-header">
+        <!-- <header class="dashboard-header">
             <h1 class="dashboard-title">Vue d'ensemble</h1>
             <p class="dashboard-subtitle">Statut énergétique en temps réel</p>
-        </header>
+        </header> -->
+
 
         <!-- Bento Grid Layout -->
         <div class="bento-grid">
@@ -22,7 +26,7 @@
             <!-- Carte 1 : Prix actuel du kWh (Jauge Circulaire) -->
             <section class="bento-card card-kwh">
                 <h2 class="card-label center">Prix actuel du kWh</h2>
-                
+
                 <div class="gauge-wrapper">
                     <svg class="gauge-svg" viewBox="0 0 100 100">
                         <circle class="gauge-bg" cx="50" cy="50" r="40"></circle>
@@ -99,35 +103,75 @@
                         <div class="grid-line" style="bottom: 25%;"></div>
 
                         <!-- 20 tranches horaires (0h à 20h) -->
-                        <div class="bar-col" style="--h: 20%;" data-label="0h : 0.8kW"><div class="bar"></div></div>
-                        <div class="bar-col" style="--h: 15%;" data-label="1h : 0.6kW"><div class="bar"></div></div>
-                        <div class="bar-col" style="--h: 12%;" data-label="2h : 0.5kW"><div class="bar"></div></div>
-                        <div class="bar-col" style="--h: 10%;" data-label="3h : 0.4kW"><div class="bar"></div></div>
-                        <div class="bar-col" style="--h: 14%;" data-label="4h : 0.6kW"><div class="bar"></div></div>
-                        <div class="bar-col" style="--h: 28%;" data-label="5h : 1.1kW"><div class="bar"></div></div>
-                        <div class="bar-col" style="--h: 45%;" data-label="6h : 1.8kW"><div class="bar"></div></div>
-                        <div class="bar-col" style="--h: 60%;" data-label="7h : 2.4kW"><div class="bar"></div></div>
-                        <div class="bar-col" style="--h: 80%;" data-label="8h : 3.2kW"><div class="bar"></div></div>
-                        <div class="bar-col" style="--h: 85%;" data-label="9h : 3.4kW"><div class="bar"></div></div>
-                        
+                        <div class="bar-col" style="--h: 20%;" data-label="0h : 0.8kW">
+                            <div class="bar"></div>
+                        </div>
+                        <div class="bar-col" style="--h: 15%;" data-label="1h : 0.6kW">
+                            <div class="bar"></div>
+                        </div>
+                        <div class="bar-col" style="--h: 12%;" data-label="2h : 0.5kW">
+                            <div class="bar"></div>
+                        </div>
+                        <div class="bar-col" style="--h: 10%;" data-label="3h : 0.4kW">
+                            <div class="bar"></div>
+                        </div>
+                        <div class="bar-col" style="--h: 14%;" data-label="4h : 0.6kW">
+                            <div class="bar"></div>
+                        </div>
+                        <div class="bar-col" style="--h: 28%;" data-label="5h : 1.1kW">
+                            <div class="bar"></div>
+                        </div>
+                        <div class="bar-col" style="--h: 45%;" data-label="6h : 1.8kW">
+                            <div class="bar"></div>
+                        </div>
+                        <div class="bar-col" style="--h: 60%;" data-label="7h : 2.4kW">
+                            <div class="bar"></div>
+                        </div>
+                        <div class="bar-col" style="--h: 80%;" data-label="8h : 3.2kW">
+                            <div class="bar"></div>
+                        </div>
+                        <div class="bar-col" style="--h: 85%;" data-label="9h : 3.4kW">
+                            <div class="bar"></div>
+                        </div>
+
                         <!-- Barre de Pic (Amber) -->
                         <div class="bar-col bar-peak" style="--h: 95%;" data-label="Pic : 3.8kW">
                             <span class="peak-badge">Pic: 3.8kW</span>
                             <div class="bar"></div>
                         </div>
 
-                        <div class="bar-col" style="--h: 70%;" data-label="11h : 2.8kW"><div class="bar"></div></div>
-                        <div class="bar-col" style="--h: 55%;" data-label="12h : 2.2kW"><div class="bar"></div></div>
-                        <div class="bar-col" style="--h: 40%;" data-label="13h : 1.6kW"><div class="bar"></div></div>
-                        <div class="bar-col" style="--h: 35%;" data-label="14h : 1.4kW"><div class="bar"></div></div>
-                        <div class="bar-col" style="--h: 45%;" data-label="15h : 1.8kW"><div class="bar"></div></div>
-                        <div class="bar-col" style="--h: 50%;" data-label="16h : 2.0kW"><div class="bar"></div></div>
-                        <div class="bar-col" style="--h: 60%;" data-label="17h : 2.4kW"><div class="bar"></div></div>
-                        <div class="bar-col" style="--h: 75%;" data-label="18h : 3.0kW"><div class="bar"></div></div>
+                        <div class="bar-col" style="--h: 70%;" data-label="11h : 2.8kW">
+                            <div class="bar"></div>
+                        </div>
+                        <div class="bar-col" style="--h: 55%;" data-label="12h : 2.2kW">
+                            <div class="bar"></div>
+                        </div>
+                        <div class="bar-col" style="--h: 40%;" data-label="13h : 1.6kW">
+                            <div class="bar"></div>
+                        </div>
+                        <div class="bar-col" style="--h: 35%;" data-label="14h : 1.4kW">
+                            <div class="bar"></div>
+                        </div>
+                        <div class="bar-col" style="--h: 45%;" data-label="15h : 1.8kW">
+                            <div class="bar"></div>
+                        </div>
+                        <div class="bar-col" style="--h: 50%;" data-label="16h : 2.0kW">
+                            <div class="bar"></div>
+                        </div>
+                        <div class="bar-col" style="--h: 60%;" data-label="17h : 2.4kW">
+                            <div class="bar"></div>
+                        </div>
+                        <div class="bar-col" style="--h: 75%;" data-label="18h : 3.0kW">
+                            <div class="bar"></div>
+                        </div>
 
                         <!-- Barres prédictives (pointillés) -->
-                        <div class="bar-col bar-predicted" style="--h: 65%;" data-label="Prévu 19h : 2.6kW"><div class="bar"></div></div>
-                        <div class="bar-col bar-predicted" style="--h: 50%;" data-label="Prévu 20h : 2.0kW"><div class="bar"></div></div>
+                        <div class="bar-col bar-predicted" style="--h: 65%;" data-label="Prévu 19h : 2.6kW">
+                            <div class="bar"></div>
+                        </div>
+                        <div class="bar-col bar-predicted" style="--h: 50%;" data-label="Prévu 20h : 2.0kW">
+                            <div class="bar"></div>
+                        </div>
                     </div>
 
                     <!-- Axe horizontal (X) -->
@@ -154,4 +198,5 @@
     </nav>
 
 </body>
+
 </html>

@@ -8,11 +8,12 @@
 </head>
 
 <body>
+    <div th:replace="fragments/header :: header">...</div>
     <!-- <a th:href="@{/simulator}">Commencez à utiliser l'expérience. <img src="../static/images/direction.png"
                                                                 th:src="@{/images/direction.png}"
                                                                 alt="direction">
                 </a> -->
-    <header class="header-simulator">
+    <!-- <header class="header-simulator">
         <div class="header-simulator-left"> EcoShift</div>
         <div class="header-simulator-right">
             <a th:href="@{/}" class="header-simulator-right-item">Dashboard</a>
@@ -20,7 +21,7 @@
             <a th:href="@{/impact}" class="header-simulator-right-item">Impact</a>
             <a th:href="@{/}" class="header-simulator-right-item">Profile</a>
         </div>
-    </header>
+    </header> -->
     <section class="section-impact">
         <div class="impact-title-section">
             <h1 class="impact-title">2. Impact & Récompenses</h1>

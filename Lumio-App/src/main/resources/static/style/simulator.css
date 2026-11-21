@@ -17,24 +17,13 @@
     font-size: 1rem;
 }
 
-
 .header-simulator-right a {
     margin-right: 5rem;
     text-decoration: none;
+    padding: 10px 15px;
+    border: 2px solid green;
+    border-style: dotted;
 }
-
-/* .header-simulator-right {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 1rem;
-}
-
-
-.header-simulator-right div {
-    margin-right: 5rem;
-} */
 
 .section-simulator {
     display: flex;

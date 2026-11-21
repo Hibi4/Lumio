@@ -2,16 +2,25 @@
 
 :root {
     --primary: #000000;
-    --primary-container: #131b2e;       /* Bleu nuit pour les barres */
-    --background: #f8f9ff;              /* Fond général Stitch */
-    --surface-card: #ffffff;            /* Carte blanche */
-    --secondary: #006c49;              /* Vert énergétique principal */
+    --primary-container: #131b2e;
+    /* Bleu nuit pour les barres */
+    --background: #f8f9ff;
+    /* Fond général Stitch */
+    --surface-card: #ffffff;
+    /* Carte blanche */
+    --secondary: #006c49;
+    /* Vert énergétique principal */
     --secondary-container: #6cf8bb;
-    --secondary-light: #e6f9f0;         /* Fond badge vert clair */
-    --tertiary-peak: #ffb95f;          /* Ambre/Orange pour le pic de consommation */
-    --text-primary: #0b1c30;           /* Texte sombre principal */
-    --text-muted: #565e74;             /* Texte atténué */
-    --outline: #e2e8f0;                /* Bordure douce */
+    --secondary-light: #e6f9f0;
+    /* Fond badge vert clair */
+    --tertiary-peak: #ffb95f;
+    /* Ambre/Orange pour le pic de consommation */
+    --text-primary: #0b1c30;
+    /* Texte sombre principal */
+    --text-muted: #565e74;
+    /* Texte atténué */
+    --outline: #e2e8f0;
+    /* Bordure douce */
     --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
@@ -30,12 +39,45 @@ body {
 }
 
 /* ==========================================================================
+    En-tête de contenu
+   ========================================================================== */
+
+.header-simulator {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 20%;
+    border-bottom: 2px solid #dedef7;
+    padding: 1rem 2rem;
+    margin-bottom: 1rem;
+}
+
+.header-simulator-right {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 1rem;
+}
+
+
+.header-simulator-right a {
+    margin-right: 5rem;
+    text-decoration: none;
+    padding: 10px 15px;
+    border: 2px solid green;
+    border-style: dotted;
+}
+
+/* ==========================================================================
    Conteneur Principal & En-tête de contenu
    ========================================================================== */
 .dashboard-container {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 48px 24px 80px 24px;
+    /* padding: 48px 24px 80px 24px; */
 }
 
 .dashboard-header {
@@ -427,7 +469,8 @@ body {
    Navigation Mobile (Bottom Navigation Bar)
    ========================================================================== */
 .bottom-nav {
-    display: none; /* Masquée sur Desktop */
+    display: none;
+    /* Masquée sur Desktop */
 }
 
 /* ==========================================================================
@@ -524,4 +567,3 @@ body {
         font-weight: 700;
     }
 }
-

@@ -46,4 +46,9 @@ public class HomeController {
         return "header.html";
     }
 
+    @GetMapping ("/profile")
+    public String profile() {
+        return "profile.html";
+    }
+
 }

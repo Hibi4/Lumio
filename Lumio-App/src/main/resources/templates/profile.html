@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoShift - Profil Utilisateur</title>
+    <link rel="stylesheet" href="../static/style/profile.css" th:href="@{/style/profile.css}" />
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <!-- <header class="profile-navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="brand-icon">⚡</span>
+                <span class="brand-name">EcoShift</span>
+            </div>
+            <nav class="nav-links">
+                <a th:href="@{/home}" class="nav-link">Dashboard</a>
+                <a th:href="@{/simulator}" class="nav-link">Simulateur</a>
+                <a th:href="@{/impact}" class="nav-link">Impact</a>
+                <a th:href="@{/profile}" class="nav-link active">Profil</a>
+            </nav>
+            <div class="nav-avatar">
+                <span class="avatar-icon">👤</span>
+            </div>
+        </div>
+    </header> -->
+    <div th:replace="fragments/header :: header">...</div>
+
+    <main class="profile-container">
+
+        <!-- CARTE D'IDENTITÉ & STATS RAPIDES -->
+        <section class="profile-card user-header-card">
+            <div class="status-badge">
+                <span class="status-pulse"></span>
+                <span>En ligne</span>
+            </div>
+
+            <!-- Identité utilisateur -->
+            <div class="user-identity">
+                <div class="avatar-wrapper">
+                    <img class="user-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&h=200&q=80" alt="Thomas Laurent" />
+                    <span class="verified-badge">✓</span>
+                </div>
+                <div class="user-details">
+                    <h2 class="user-name">Thomas Laurent</h2>
+                    <div class="user-tier-badge">
+                        <span class="tier-star">⭐</span>
+                        <span>Éco-Pionnier • Niv. 4</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bandeau statistiques rapides -->
+            <div class="quick-stats-grid">
+                <div class="stat-card">
+                    <span class="stat-category">Gains</span>
+                    <span class="stat-amount">142 €</span>
+                    <span class="stat-sub positive">cette saison</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-category">CO₂ évité</span>
+                    <span class="stat-amount">320 <small>kg</small></span>
+                    <span class="stat-sub positive">-18% vs N-1</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-category">Flex</span>
+                    <span class="stat-amount">88 <small>/100</small></span>
+                    <span class="stat-sub highlight">Top 5%</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- BANNIÈRE GAMIFICATION & RÉCOMPENSES -->
+        <section class="rewards-banner">
+            <div class="rewards-header">
+                <div class="rewards-info">
+                    <div class="rewards-icon-box">🏆</div>
+                    <div class="rewards-titles">
+                        <span class="rewards-subtitle">Cagnotte EcoPoints</span>
+                        <div class="rewards-points">1 450 <span class="points-unit">pts</span></div>
+                    </div>
+                </div>
+                <div class="rewards-val-pill">Valeur : 29,00 €</div>
+            </div>
+            <p class="rewards-desc">
+                Convertissez vos effacements réussis en crédit immédiat ou remises vertes.
+            </p>
+            <div class="rewards-actions">
+                <button class="btn btn-secondary" type="button">
+                    <span>🧾</span> Déduire facture
+                </button>
+                <button class="btn btn-outline" type="button">
+                    <span>🌱</span> Boutique bio
+                </button>
+            </div>
+        </section>
+
+        <!-- HABITAT INTELLIGENT (Équipements connectés) -->
+        <section class="section-group">
+            <div class="section-header">
+                <div>
+                    <span class="section-overline">Habitat Intelligent</span>
+                    <h3 class="section-title">Équipements connectés</h3>
+                </div>
+                <button class="btn-text-action" type="button">
+                    <span>+</span> Ajouter
+                </button>
+            </div>
+
+            <!-- Compteur Linky -->
+            <div class="profile-card meter-card">
+                <div class="meter-info">
+                    <div class="meter-icon">⚡</div>
+                    <div class="meter-texts">
+                        <div class="meter-name-row">
+                            <span class="meter-name">Compteur Linky #4829</span>
+                            <span class="active-dot"></span>
+                        </div>
+                        <span class="meter-status">Synchronisation live (PAPP: 1 240 VA)</span>
+                    </div>
+                </div>
+                <span class="settings-action">⚙️</span>
+            </div>
+
+            <!-- Liste des appareils connectés -->
+            <div class="appliances-list">
+                <!-- Appareil 1 : Pompe à chaleur -->
+                <div class="profile-card appliance-card">
+                    <div class="appliance-info">
+                        <div class="appliance-icon bg-green">🌡️</div>
+                        <div class="appliance-texts">
+                            <span class="appliance-title">Pompe à chaleur Daikin</span>
+                            <span class="appliance-subtitle">Shift auto activé • Consigne 20,5°C</span>
+                        </div>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <!-- Appareil 2 : Chauffe-eau -->
+                <div class="profile-card appliance-card">
+                    <div class="appliance-info">
+                        <div class="appliance-icon bg-slate">🚿</div>
+                        <div class="appliance-texts">
+                            <span class="appliance-title">Chauffe-eau Thermor</span>
+                            <span class="appliance-subtitle">Cycle décalé 02:00 - 06:00</span>
+                        </div>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <!-- Appareil 3 : Borne de recharge VE -->
+                <div class="profile-card appliance-card">
+                    <div class="appliance-info">
+                        <div class="appliance-icon bg-blue">🚗</div>
+                        <div class="appliance-texts">
+                            <span class="appliance-title">Borne Schneider EVlink 7kW</span>
+                            <span class="appliance-subtitle text-green">En veille • Prêt pour injection HC</span>
+                        </div>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- PILOTAGE ALGORITHMIQUE (Préférences de Shift) -->
+        <section class="section-group">
+            <div class="section-header">
+                <div>
+                    <span class="section-overline">Pilotage Algorithmique</span>
+                    <h3 class="section-title">Préférences de Shift</h3>
+                </div>
+            </div>
+
+            <div class="profile-card preferences-card">
+                <!-- Mode Intelligent -->
+                <div class="pref-block">
+                    <div class="pref-title-row">
+                        <span class="pref-title">Shift Intelligent lors des tensions réseau</span>
+                        <span class="active-badge">Actif</span>
+                    </div>
+                    <p class="pref-description">
+                        EcoShift ajuste temporairement vos équipements d'environ ±1,5°C pour soulager le réseau électrique et maximiser vos récompenses.
+                    </p>
+                </div>
+
+                <!-- Curseur Tolérance / Confort -->
+                <div class="slider-box">
+                    <div class="slider-header">
+                        <span class="slider-title">Tolérance Confort / Économie</span>
+                        <span class="slider-current">Équilibré (Standard)</span>
+                    </div>
+                    <input class="range-slider" type="range" min="1" max="3" value="2" />
+                    <div class="slider-steps">
+                        <span>Confort max</span>
+                        <span>Équilibré</span>
+                        <span>Éco maximal</span>
+                    </div>
+                </div>
+
+                <!-- Alertes & Heures creuses -->
+                <div class="action-list-items">
+                    <div class="action-row">
+                        <div class="action-left">
+                            <div class="action-icon">🔔</div>
+                            <div class="action-texts">
+                                <span class="action-title">Alerte Seuil Tarifaire</span>
+                                <span class="action-subtitle">Notification push si tarif &gt; 0,25 €/kWh</span>
+                            </div>
+                        </div>
+                        <span class="chevron">›</span>
+                    </div>
+
+                    <div class="action-row">
+                        <div class="action-left">
+                            <div class="action-icon">🕒</div>
+                            <div class="action-texts">
+                                <span class="action-title">Plages Heures Creuses</span>
+                                <span class="action-subtitle text-green">22h00 - 06h00 (Automatique Linky)</span>
+                            </div>
+                        </div>
+                        <span class="chevron">›</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- COMPTE & FACTURATION -->
+        <section class="section-group">
+            <div class="section-header">
+                <div>
+                    <span class="section-overline">Compte &amp; Facturation</span>
+                    <h3 class="section-title">Paramètres du service</h3>
+                </div>
+            </div>
+
+            <div class="profile-card menu-card">
+                <div class="menu-item">
+                    <div class="menu-item-left">
+                        <div class="menu-icon">📄</div>
+                        <div class="menu-texts">
+                            <span class="menu-title">Contrat Énergie</span>
+                            <span class="menu-subtitle">EDF • Tarif Bleu Option HC/HP (9 kVA)</span>
+                        </div>
+                    </div>
+                    <span class="chevron">›</span>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-left">
+                        <div class="menu-icon">📩</div>
+                        <div class="menu-texts">
+                            <span class="menu-title">Notifications &amp; Alertes</span>
+                            <span class="menu-subtitle">Alertes pics J-1, Bilan hebdo activés</span>
+                        </div>
+                    </div>
+                    <span class="chevron">›</span>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-left">
+                        <div class="menu-icon">🔒</div>
+                        <div class="menu-texts">
+                            <span class="menu-title">Confidentialité &amp; Données Enedis</span>
+                            <span class="menu-subtitle">Consentement actif • Chiffrement RSA-2048</span>
+                        </div>
+                    </div>
+                    <span class="chevron">›</span>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-left">
+                        <div class="menu-icon">💬</div>
+                        <div class="menu-texts">
+                            <span class="menu-title">Aide &amp; Contact Expert</span>
+                            <span class="menu-subtitle">Conseiller dédié EcoShift disponible</span>
+                        </div>
+                    </div>
+                    <span class="chevron">›</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Version de l'application (sans bouton se déconnecter) -->
+        <div class="app-version-footer">
+            <span>EcoShift Mobile v2.4.1 (Clean Energy Engine)</span>
+        </div>
+
+    </main>
+
+    <!-- Bottom Navigation Bar pour mobile -->
+    <nav class="bottom-nav">
+        <a th:href="@{/home}" class="nav-item">Dashboard</a>
+        <a th:href="@{/simulator}" class="nav-item">Simulateur</a>
+        <a th:href="@{/impact}" class="nav-item">Impact</a>
+        <a th:href="@{/profile}" class="nav-item active">Profil</a>
+    </nav>
+
+</body>
+</html>

@@ -11,6 +11,13 @@
     <!-- <header>
         <h1 class="lumio-title">Lumio, votre assistant énergie</h1>
     </header> -->
+    <header>
+        <div class="connection-btn">
+            <a th:href="@{/login}" class="login">Se connecter</a>
+            <a th:href="@{/register}" class="register">S'inscrire</a>
+        </div>
+    </header>
+
     <section class="section-grid-lumio">
         <div class="section-lumio-logo">
             <!-- <p>Première phase de la section.</p> -->
@@ -29,7 +36,6 @@
                         th:src="@{/images/direction.png}" alt="direction">
                 </a>
             </div>
-        </div>
         </div>
     </section>
     <footer>

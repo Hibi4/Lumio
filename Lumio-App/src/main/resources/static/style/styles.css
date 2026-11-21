@@ -32,6 +32,83 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
+/* ==========================================================================
+   En-tête & Boutons de Connexion (connection-btn)
+   ========================================================================== */
+header {
+    width: 100%;
+    max-width: 1080px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+}
+
+.connection-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+}
+
+/* Style de base partagé pour les boutons de connexion */
+.connection-btn .login,
+.connection-btn .register {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    user-select: none;
+    box-sizing: border-box;
+}
+
+/* Bouton "Se connecter" (Style Ghost / Contour moderne) */
+.connection-btn .login {
+    background-color: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--outline);
+}
+
+.connection-btn .login:hover {
+    background-color: var(--surface-card);
+    border-color: var(--text-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(11, 28, 48, 0.06);
+}
+
+.connection-btn .login:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* Bouton "S'inscrire" (Style Principal d'action) */
+.connection-btn .register {
+    background-color: var(--primary);
+    color: var(--on-primary);
+    border: 1px solid var(--primary);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.connection-btn .register:hover {
+    background-color: var(--secondary);
+    /* Vert énergétique Stitch */
+    border-color: var(--secondary);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 108, 73, 0.25);
+}
+
+.connection-btn .register:active {
+    transform: translateY(0) scale(0.98);
+}
+
 .section-grid-lumio {
     display: flex;
     align-items: center;
@@ -80,6 +157,10 @@ body {
 }
 
 @media (max-width: 860px) {
+    header {
+        max-width: 500px;
+    }
+
     .section-grid-lumio {
         flex-direction: column;
         padding: 32px 20px;

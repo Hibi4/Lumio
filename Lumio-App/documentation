@@ -1,4 +1,30 @@
+Voici un exemple de fonctionnement de l’application Lumio : 
+
+- Imaginons un utilisateur belge disposant :
+- d'un contrat dynamique ;
+- d'un lave-vaisselle ;
+- d'un lave-linge ;
+- d'un véhicule électrique.
+- Il demande à Lumio de lui conseiller les meilleurs moments pour consommer.
+Le processus :
+- ContextAnalyzer récupère son profil.
+- PriceAnalyzer analyse les prix disponibles.
+- DeviceAnalyzer identifie les appareils flexibles.
+- WeatherAnalyzer analyse les données météo pertinentes.
+- OpportunityEngine identifie les périodes intéressantes.
+- LumioIndexCalculator calcule le score.
+- SavingsCalculator estime les économies.
+- RecommendationPrioritizer sélectionne les meilleures actions.
+
+Le résultat est transmis au Dashboard.
+
+
+
+
+
+
+
+Liens utiles pour Thymeleaf: 
 https://www.thymeleaf.org/doc/articles/layouts.html 
-
-
 https://www.baeldung.com/spring-thymeleaf-fragments 
+

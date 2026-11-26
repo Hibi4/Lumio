@@ -1,26 +1,26 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+/*@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
     --primary: #000000;
     --primary-container: #131b2e;
-    /* Bleu nuit pour les barres */
+    
     --background: #f8f9ff;
-    /* Fond général Stitch */
+    
     --surface-card: #ffffff;
-    /* Carte blanche */
+    
     --secondary: #006c49;
-    /* Vert énergétique principal */
+    
     --secondary-container: #6cf8bb;
     --secondary-light: #e6f9f0;
-    /* Fond badge vert clair */
+    
     --tertiary-peak: #ffb95f;
-    /* Ambre/Orange pour le pic de consommation */
+    
     --text-primary: #0b1c30;
-    /* Texte sombre principal */
+    
     --text-muted: #565e74;
-    /* Texte atténué */
+    
     --outline: #e2e8f0;
-    /* Bordure douce */
+    
     --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
@@ -37,10 +37,6 @@ body {
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
 }
-
-/* ==========================================================================
-    En-tête de contenu
-   ========================================================================== */
 
 .header-simulator {
     display: flex;
@@ -69,7 +65,7 @@ body {
     padding: 10px 15px;
     border: 2px solid green;
     border-style: dotted;
-}
+} */ 
 
 /* ==========================================================================
    Conteneur Principal & En-tête de contenu

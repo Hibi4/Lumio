@@ -1,0 +1,217 @@
+/* ==========================================================================
+   EcoShift - Styles Globaux (global.css)
+   Contient : Polices, Variables de Thème, Reset CSS & Composants transversaux
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. IMPORTS & POLICES (Fonts & Icons)
+   -------------------------------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+
+/* --------------------------------------------------------------------------
+   2. VARIABLES DE THÈME GLOBALES (:root)
+   -------------------------------------------------------------------------- */
+:root {
+    /* Palette Principale */
+    --primary: #000000;
+    --on-primary: #ffffff;
+    --primary-container: #131b2e;
+    /* Bleu nuit profond */
+    --background: #f8f9ff;
+    /* Fond général clair */
+    --surface-card: #ffffff;
+    /* Fond des cartes blanches */
+    --surface-low: #eff4ff;
+    /* Fond bleuté très doux */
+    --surface-high: #dce9ff;
+    /* Fond bleuté conteneurs */
+    --surface-highest: #d3e4fe;
+
+    /* Palette Secondaire Énergétique */
+    --secondary: #006c49;
+    /* Vert énergie EcoShift */
+    --secondary-container: #6cf8bb;
+    /* Vert d'accentuation */
+    --secondary-fixed: #6ffbbe;
+    --secondary-fixed-dim: #4edea3;
+    --secondary-light: #e6f9f0;
+    /* Fond de badges vert clair */
+    --secondary-dark: #005236;
+    --on-secondary-container: #00714d;
+
+    /* Alertes & États Spécifiques */
+    --tertiary-peak: #ffb95f;
+    /* Ambre pour pic de consommation */
+    --error: #ba1a1a;
+    --error-container: #ffdad6;
+
+    /* Typographie & Couleurs de texte */
+    --text-primary: #0b1c30;
+    /* Texte sombre principal */
+    --text-muted: #565e74;
+    /* Texte secondaire atténué */
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+    /* Bordures & Lignes */
+    --outline: #e2e8f0;
+    /* Bordure standard douce */
+    --outline-variant: #c6c6cd;
+    --border-subtle: #dedef7;
+    /* Bordure séparatrice du header */
+}
+
+/* --------------------------------------------------------------------------
+   3. RESET & STYLES DE BASE (Base & Reset)
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    background-color: var(--background);
+    color: var(--text-primary);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Configuration Google Material Symbols */
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    line-height: 1;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.icon-fill {
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* --------------------------------------------------------------------------
+   4. COMPOSANT TRANSVERSAL : EN-TÊTE SIMULATEUR / APPLICATION (Header Fragment)
+   -------------------------------------------------------------------------- */
+.header-simulator {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    border-bottom: 2px solid var(--border-subtle);
+    padding: 1rem 2rem;
+    margin-bottom: 1rem;
+    background-color: var(--surface-card);
+    box-sizing: border-box;
+}
+
+.header-simulator-left {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.header-simulator-right {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.5rem;
+    font-size: 1rem;
+}
+
+.header-simulator-right a,
+.header-simulator-right .header-simulator-right-item {
+    text-decoration: none;
+    color: var(--text-primary);
+    font-weight: 500;
+    margin-right: 5rem;
+    padding: 10px 15px;
+    border: 2px solid var(--secondary);
+    border-style: dotted;
+    transition: all 0.2s ease;
+}
+
+.header-simulator-right a:hover,
+.header-simulator-right .header-simulator-right-item:hover {
+    background-color: var(--surface-low);
+    color: var(--secondary);
+}
+
+/* --------------------------------------------------------------------------
+   5. UTILITAIRES DE DISPOSITION & BOUTONS GÉNÉRIQUES
+   -------------------------------------------------------------------------- */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-left: 24px;
+    padding-right: 24px;
+    box-sizing: border-box;
+}
+
+.text-secondary {
+    color: var(--secondary) !important;
+}
+
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: var(--on-primary);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 600;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.25s ease;
+    border: 1px solid var(--primary);
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background-color: var(--secondary);
+    border-color: var(--secondary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(0, 108, 73, 0.25);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 600;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid var(--outline);
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.btn-outline:hover {
+    background-color: var(--surface-low);
+    border-color: var(--text-primary);
+    transform: translateY(-2px);
+}

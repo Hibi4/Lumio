@@ -19,7 +19,13 @@ Le processus :
 Le résultat est transmis au Dashboard.
 
 
-
+2. Le cœur algorithmique du Simulateur (Shift & Save)
+Concevoir le service d'optimisation : on lui donne un appareil (ex: lave-linge de 2h) et les prix du jour, et il calcule :
+L'heure optimale de démarrage.
+Les économies réalisées (€ et % par rapport au pire créneau).
+L'impact carbone évité.
+3. Connecter cette API de prix au Dashboard (home.html)
+Remplacer la jauge statique du prix du kWh sur votre tableau de bord par la vraie valeur en direct issue de votre nouvelle API.
 
 
 

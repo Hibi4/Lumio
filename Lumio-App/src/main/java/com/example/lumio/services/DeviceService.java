@@ -25,6 +25,29 @@ public class DeviceService {
         return device;
     }
 
+    public void updateDevice(Long id, Device device) {
+        for (int i = 0; i < devices.size(); i++) {
+            if (devices.get(i).getId().equals(id)) {
+                devices.set(i, device);
+                return;
+            }
+        }
+    }
+
+    /* public Device getDeviceById(Long id) {
+        return devices.get(id);
+    }*/
+   public Device getDeviceById(Long id) {
+    return devices.stream()
+            .filter(device -> device.getId().equals(id)).findFirst()
+            .orElseThrow(() -> new IllegalArgumentException("Appareil introuvable avec l'id : " + id));
+    } 
+
+    public void deleteDevice(Long id) {
+        devices.removeIf(device -> device.getId().equals(id));
+    }
+    
+
     public List<Device> getAllDevices() {
         /*
          * Lave-linge : ~0.9 kWh, durée de 2 heures, flexible, icône

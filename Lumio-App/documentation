@@ -28,7 +28,25 @@ L'impact carbone évité.
 Remplacer la jauge statique du prix du kWh sur votre tableau de bord par la vraie valeur en direct issue de votre nouvelle API.
 
 
+Prochaine étape pour la logique des classes : 
 
+1. Compléter les endpoints manquants sur les APIs actuelles
+Dans DeviceController.java : tu as déjà écrit getDeviceById, updateDevice et deleteDevice dans DeviceService.java, mais ils ne sont pas encore exposés en REST :
+GET /api/devices/{id}
+PUT /api/devices/{id}
+DELETE /api/devices/{id}
+Dans SimulationRestController.java : ajouter un POST /api/simulation/simulate (@RequestBody Device) pour permettre au formulaire de simuler un appareil personnalisé à la volée, sans l'enregistrer d'abord.
+2. Créer l'API du profil utilisateur & des économies (UserProfile)
+
+Tu as déjà créé les modèles UserProfile.java (totalSavings, lumioScore, contractType, hasSolarPanels, region) et ContractType.java, ainsi que les pages profile.html et impact.html, mais aucun service ni contrôleur associé :
+
+Créer UserProfileService + UserProfileController (/api/profile : GET, PUT pour modifier contrat/région/panneaux solaires, et une action pour valider une simulation et cumuler totalSavings / lumioScore).
+3. Rendre les réponses d'erreur REST propres (400 / 404)
+Actuellement, si un deviceId n'existe pas (/api/simulation/simulate/999), Spring renvoie une erreur 500 à cause de IllegalArgumentException.
+Ajouter un @RestControllerAdvice (ou ResponseStatusException / ResponseEntity) pour renvoyer des statuts HTTP propres (404 Not Found si appareil introuvable, 400 Bad Request si durée invalide).
+4. Connecter tes pages HTML aux APIs (ou passer à la persistance)
+Brancher le JavaScript (fetch) de simulator.html et home.html sur /api/prices/today, /api/devices/usedDevices et /api/simulation/simulate/{deviceId}.
+Ensuite (plus tard), remplacer les listes en mémoire par une vraie base de données (Spring Data JPA / H2 ou PostgreSQL).
 
 Liens utiles pour Thymeleaf: 
 https://www.thymeleaf.org/doc/articles/layouts.html 

@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController 
 @RequiredArgsConstructor 
 @RequestMapping("/api/prices")
-public class EnergyPriceController {
+public class EnergyPriceRestController {
 
     private final EnergyPriceService energyPriceService;
 

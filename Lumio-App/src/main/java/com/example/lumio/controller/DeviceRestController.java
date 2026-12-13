@@ -30,17 +30,17 @@ public class DeviceRestController {
     }
 
     @GetMapping ("/{id}")
-    public void getDeviceById(@PathVariable Long id) {
-        deviceServices.getDeviceById(id);
+    public Device getDeviceById(@PathVariable Long id) {
+        return deviceServices.getDeviceById(id);
     }
 
-    @PutMapping ("/devices/{deviceId}") 
+    @PutMapping ("/{id}") 
     public void updateDevice(@PathVariable Long id, @RequestBody Device device) {
         device.setId(id);
         deviceServices.updateDevice(id, device);
     }
 
-    @DeleteMapping ("/devices/{id}")
+    @DeleteMapping ("/{id}")
     public void delete(@PathVariable Long id) {
         deviceServices.deleteDevice(id);
     }

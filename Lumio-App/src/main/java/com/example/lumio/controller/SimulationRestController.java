@@ -30,8 +30,8 @@ public class SimulationRestController {
     }
 
     @PostMapping ("/simulate")
-    public void simulate(@RequestBody Device device) {
-        
+    public SimulationResult simulate(@RequestBody Device device) {
+        return simulationService.simulate(device);
     }
 
     // http://localhost:8080/api/simulation/simulate/2 

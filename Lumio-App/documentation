@@ -48,6 +48,8 @@ Ajouter un @RestControllerAdvice (ou ResponseStatusException / ResponseEntity) p
 Brancher le JavaScript (fetch) de simulator.html et home.html sur /api/prices/today, /api/devices/usedDevices et /api/simulation/simulate/{deviceId}.
 Ensuite (plus tard), remplacer les listes en mémoire par une vraie base de données (Spring Data JPA / H2 ou PostgreSQL).
 
+
+Important : Le + 5 à la ligne 51 (UserProfileService.java) est juste un exemple arbitraire de gamification : chaque fois que l'utilisateur planifie un cycle optimisé et valide ses économies (addSavings), son lumioScore augmente de 5 points.
 Liens utiles pour Thymeleaf: 
 https://www.thymeleaf.org/doc/articles/layouts.html 
 https://www.baeldung.com/spring-thymeleaf-fragments 

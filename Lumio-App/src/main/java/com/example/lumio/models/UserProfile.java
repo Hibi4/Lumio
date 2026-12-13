@@ -10,7 +10,7 @@ import java.util.List;
 @Data 
 
 public class UserProfile {
-    private Long Id;
+    private Long id;
     private String fullName;
     private String email;
     private ContractType contractType;

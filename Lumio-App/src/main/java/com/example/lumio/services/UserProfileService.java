@@ -1,5 +1,6 @@
 package com.example.lumio.services;
 
+import com.example.lumio.exceptions.ResourceNotFoundException;
 import com.example.lumio.models.ContractType;
 // import org.springframework.context.annotation.Profile;
 import com.example.lumio.models.UserProfile;
@@ -55,7 +56,7 @@ public class UserProfileService {
 
     public UserProfile getProfileById(long id) {
         return profiles.stream().filter(profile -> profile.getId().equals(id)).findFirst()
-        .orElseThrow(() -> new IllegalArgumentException("Utilisateur introuvable avec l'id : " + id));
+        .orElseThrow(() -> new ResourceNotFoundException("Utilisateur introuvable avec l'id : " + id));
     }
 
     public UserProfile addProfile(UserProfile userProfile) {

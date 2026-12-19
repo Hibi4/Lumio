@@ -2,6 +2,7 @@ package com.example.lumio.services;
 
 import org.springframework.stereotype.Service;
 
+import com.example.lumio.exceptions.ResourceNotFoundException;
 import com.example.lumio.models.Device;
 import java.util.ArrayList;
 import java.util.List;
@@ -40,7 +41,7 @@ public class DeviceService {
    public Device getDeviceById(Long id) {
     return devices.stream()
             .filter(device -> device.getId().equals(id)).findFirst()
-            .orElseThrow(() -> new IllegalArgumentException("Appareil introuvable avec l'id : " + id));
+            .orElseThrow(() -> new ResourceNotFoundException("Appareil introuvable avec l'id : " + id));
     } 
 
     public void deleteDevice(Long id) {

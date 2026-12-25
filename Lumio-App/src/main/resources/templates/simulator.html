@@ -8,8 +8,7 @@
     <link rel="stylesheet" th:href="@{/style/global.css}" />
     <!-- 2. Styles spécifiques à la page actuelle -->
     <link rel="stylesheet" href="../static/style/simulator.css" th:href="@{/style/simulator.css}" />
-<!-- script type="text/javascripesheet" th:src="@{/js/simulator.</script>js}" -->
-    <script type="text/javascript" th:src="@{/main/simulator.js}"></script>
+
 </head>
 
 <body>
@@ -25,7 +24,8 @@
     </header> -->
     <section class="section-simulator">
         <div>
-            <h1 id="devices-list">1. Choisissez votre appareil</h1>
+            <div>1. Choisissez votre appareil</div>
+            <div id="devices-list"></div>
         </div>
         <div>
             <h1>Simulateur Shift & Save</h1>
@@ -44,14 +44,16 @@
             </div>
         </div>
         <div class="simulator-result">
-            <!--  -->
-            <div class="best-time" id="best-time">Créneau horaire: </div>
-            <div class="worst-time" id="worst-time">Pire Créneau </div>
-            <div class="saving" id="saving">Economie si vous allumez maintenant </div>
-            <div class="saving" id="green-percentage">Taux vert: </div>
+
+            <div class="best-time">Créneau horaire: <span id="best-time"></span> </div>
+            <div class="worst-time">Pire Créneau <span id="worst-time"></span> </div>
+            <!-- dans ce cas mettre lel prix qui coûtera si on allume maintenant. Prix avantageux ou pas  -->
+            <div class="saving">Economie si vous allumez maintenant <span id="saving"></span> </div>
+            <div class="saving">Taux vert: <span id="green-percentage"></span> </div>
         </div>
-        <div></div>
+        <div id="simulation-message"></div>
     </section>
+    <script type="text/javascript" th:src="@{/js/simulator.js}"></script>
 </body>
 
 </html>

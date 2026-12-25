@@ -32,7 +32,10 @@ dependencies {
 	testAnnotationProcessor 'org.projectlombok:lombok'
 }
 
+/* tasks.named('bootRun') {
+    sourceResources sourceSets.main
+} */ 
+
 tasks.named('test') {
 	useJUnitPlatform()
-	//sourceResources sourceSets.main
 }
